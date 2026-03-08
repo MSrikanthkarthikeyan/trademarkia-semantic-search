@@ -1,0 +1,7 @@
+﻿venv/
+__pycache__/
+*.pyc
+*.pkl
+qdrant_storage/
+cluster_analysis.json
+.env

@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./qdrant_storage:/app/qdrant_storage
+      - ./corpus_meta.pkl:/app/corpus_meta.pkl
+      - ./cluster_results.pkl:/app/cluster_results.pkl
+      - ./embeddings_cache.pkl:/app/embeddings_cache.pkl
+    environment:
+      - SIMILARITY_THRESHOLD=0.85
+    restart: unless-stopped
